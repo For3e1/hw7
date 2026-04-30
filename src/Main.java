@@ -27,16 +27,17 @@ public class Main {
         int budget = 3500;
         int days = 0;
         int dailyCost = 100;
-        while (budget > 0) {
-            if (days % 5 == 0) {
-                days++;
-                continue;
-            }
-            budget -= dailyCost;
-            if (budget >= dailyCost) {
+        while (true) {
+            int nextDay = days + 1;
+            if (nextDay % 5 == 0) {
                 days++;
             } else {
-                break;
+                if (budget >= dailyCost) {
+                    budget -= dailyCost;
+                    days++;
+                } else {
+                    break;
+                }
             }
         }
         System.out.println("Вам хватит на " + days + " дней парковки");
